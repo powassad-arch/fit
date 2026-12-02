@@ -15,7 +15,7 @@
 <style>
   :root{
     --bg:#000000;--panel:#1C1C1E;--panel-2:#2C2C2E;--line:#38383A;
-    --ink:#FFFFFF;--muted:#8E8E93;--amber:#FF9F0A;--amber-ink:#2A1D08;--gold:#D4A017;
+    --ink:#FFFFFF;--muted:#8E8E93;--amber:#D4A017;--amber-ink:#1A1400;--gold:#D4A017;
     --green:#8FBF9F;--red:#FF6B5E;--blue:#E8B28C;--r:6px;
     font-family:'Vazirmatn FD','Vazirmatn',Tahoma,sans-serif;
   }
@@ -30,39 +30,44 @@
   nav{display:flex;gap:6px;overflow-x:auto;padding:calc(10px + env(safe-area-inset-top)) 0 12px;margin-top:calc(-1 * env(safe-area-inset-top));position:sticky;top:0;background:linear-gradient(var(--bg) 78%,transparent);z-index:20}
   nav button{flex:0 0 auto;background:var(--panel);color:var(--muted);border:1px solid transparent;border-radius:999px;padding:9px 15px;font:inherit;font-size:13.5px;cursor:pointer}
   nav button.on{background:var(--ink);color:var(--bg);font-weight:700}
-  .card{background:var(--panel);border-radius:var(--r);padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+  .card{background:var(--panel);border-radius:var(--r);padding:12px;margin-bottom:10px;border:1px solid var(--line)}
   .card h2{font-size:15px;margin:0 0 10px;font-weight:700}
   .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .between{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .muted{color:var(--muted);font-size:12.5px;line-height:1.85}
   select,input{background:var(--panel-2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:9px 10px;font:inherit;font-size:14px;width:100%}
   input.n{text-align:center}
-  button.act{background:var(--amber);color:var(--amber-ink);border:0;border-radius:6px;padding:13px 16px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;width:100%}
+  button.act{background:var(--gold);color:#1A1400;border:0;border-radius:6px;padding:11px 14px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;width:100%}
   button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;width:auto}
   button.ghost.on{color:var(--ink);border-color:var(--ink)}
-  .last{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;margin-bottom:12px}
+  .last{font-size:12px;color:var(--muted);line-height:1.8;margin-top:8px}
   .last .big{font-size:16px;font-weight:700;margin-bottom:3px}
-  .ex{border-top:1px solid var(--line);padding:13px 0}
+  .ex{border-top:1px solid var(--line);padding:9px 0}
   .ex:first-of-type{border-top:0}
-  .ex .name{font-size:14.5px;font-weight:700}
+  .ex .name{font-size:13.5px;font-weight:700}
   .ex .en{color:var(--muted);font-size:11.5px;font-weight:400;margin-inline-start:6px}
   .icons{display:flex;gap:6px;flex:0 0 auto}
   .ico{width:29px;height:29px;border-radius:5px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);display:grid;place-items:center;font-size:13px;text-decoration:none;cursor:pointer;font-weight:700}
-  .meta{color:var(--muted);font-size:11.5px;margin-top:4px}
-  .tips{background:var(--panel-2);border-radius:6px;padding:10px 12px;margin-top:9px;font-size:12.5px;line-height:2}
-  .tips b{color:var(--blue);display:block;margin-bottom:3px;font-size:12px}
-  .tip{margin:9px 0;background:var(--panel-2);border-inline-start:3px solid var(--amber);border-radius:5px;padding:8px 10px}
-  .tip b{color:var(--amber);font-size:15px}
-  .tip .why{color:var(--muted);font-size:11.5px;display:block;margin-top:2px;line-height:1.75}
-  .tip.flat{border-color:var(--blue)}.tip.flat b{color:var(--blue)}
+  .meta{color:var(--muted);font-size:11px;margin-top:1px}
+  .tips{background:var(--panel-2);border-radius:5px;padding:8px 10px;margin-top:6px;font-size:12px;line-height:1.9}
+  .tips b{color:var(--gold);display:block;margin-bottom:2px;font-size:11.5px}
+  .hid{display:none!important}
+  .tip{margin:6px 0;background:var(--panel-2);border-inline-start:3px solid var(--gold);border-radius:5px;padding:5px 9px;cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tip b{color:var(--gold);font-size:13.5px}
+  .tip .more{color:var(--muted);font-size:11px;margin-inline-start:auto}
+  .tip .why{color:var(--muted);font-size:11.5px;flex-basis:100%;line-height:1.7}
+  .tip.flat{border-color:#636366}.tip.flat b{color:var(--ink)}
   .tip.back{border-color:var(--red)}.tip.back b{color:var(--red)}
-  .sets{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
-  .fld{flex:1 1 52px;min-width:52px}
-  .fld label{display:block;color:var(--muted);font-size:10.5px;margin-bottom:4px;text-align:center}
-  .fld.w{flex:1 1 80px}
+  .sets{display:flex;gap:5px;align-items:flex-end;flex-wrap:nowrap}
+  .sets input{padding:7px 4px;font-size:13.5px}
+  .sets .ico{flex:0 0 32px;height:34px;width:32px}
+  .ico.on{color:var(--gold);border-color:var(--gold)}
+  .fld{flex:1 1 40px;min-width:0}
+  .fld label{display:block;color:var(--muted);font-size:10px;margin-bottom:2px;text-align:center}
+  .fld.w{flex:1.3 1 52px}
   .restbtn{margin-top:9px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer;width:100%}
   .restbtn:hover{border-color:var(--amber)}
-  .meal{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:11px 0;cursor:pointer}
+  .meal{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:9px 0;cursor:pointer}
   .meal:first-of-type{border-top:0}
   .box{flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:2px solid #48484A;margin-top:1px;font-size:0;color:transparent;background:transparent center/14px no-repeat;transition:background-color .15s,border-color .15s}
   .done>.box,.item.done .box,.meal.done .box,.hab.done .box{background-color:var(--green);border-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -76,14 +81,14 @@
   .stepper{display:flex;align-items:center;gap:4px;direction:ltr;flex:0 0 auto}
   .cnt.pend{color:var(--muted)}
   .cnt{min-width:30px;text-align:center;font-weight:800;font-size:15px;color:var(--gold)}
-  .meal .t{font-size:14px;font-weight:700}
+  .meal .t{font-size:13.5px;font-weight:700}
   .meal.done .t,.meal.skip .t{opacity:.65}
-  .meal .d{color:var(--muted);font-size:12px;line-height:1.9;margin-top:3px}
-  .meal .air{color:var(--blue);font-size:11.5px;line-height:1.8;margin-top:3px}
-  .meal .alt{color:var(--green);font-size:11.5px;line-height:1.8;margin-top:3px}
+  .meal .d{color:var(--muted);font-size:11.5px;line-height:1.7;margin-top:1px}
+  .meal .air{color:var(--muted);font-size:11.5px;line-height:1.8;margin-top:3px}
+  .meal .alt{color:var(--muted);font-size:11.5px;line-height:1.8;margin-top:3px}
   input.miss{border-color:var(--red)}
-  .noteprev{background:var(--panel-2);border-inline-start:3px solid var(--blue);border-radius:5px;padding:9px 11px;margin-bottom:12px;font-size:12.5px;line-height:1.9}
-  .noteprev b{color:var(--blue);display:block;font-size:11.5px;margin-bottom:3px}
+  .noteprev{background:var(--panel-2);border-inline-start:3px solid #636366;border-radius:5px;padding:6px 9px;margin-bottom:6px;font-size:12.5px;line-height:1.9}
+  .noteprev b{color:var(--muted);display:block;font-size:11.5px;margin-bottom:3px}
   textarea.note{width:100%;height:70px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:10px;font:inherit;font-size:13.5px;margin-top:10px}
   .kcal{color:var(--muted);font-size:11px;white-space:nowrap;text-align:center}
   .item{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
@@ -91,7 +96,7 @@
   .item.done span{text-decoration:line-through;color:var(--muted)}
   .item span{flex:1;font-size:14px}
   .del{background:none;border:0;color:var(--muted);font-size:17px;cursor:pointer;padding:0 4px}
-  .cat{color:var(--amber);font-size:12px;font-weight:700;margin:14px 0 4px}
+  .cat{color:var(--gold);font-size:12px;font-weight:700;margin:14px 0 4px}
   .stat{background:var(--panel-2);border-radius:6px;padding:11px;text-align:center;flex:1 1 92px}
   .stat b{display:block;font-size:20px;line-height:1.5;letter-spacing:-.5px}
   .stat small{color:var(--muted);font-size:11px}
@@ -117,7 +122,7 @@
   .week i{display:grid;place-items:center;height:30px;border-radius:4px;background:var(--panel-2);margin-bottom:4px;border:1px solid transparent;font-style:normal;font-size:12px;font-weight:800;color:#000}
   .week i.dim{color:var(--muted)}
   .week .today i{border-color:var(--ink)}
-  .qty{color:var(--amber);font-size:12.5px;font-weight:700;white-space:nowrap}
+  .qty{color:var(--gold);font-size:12.5px;font-weight:700;white-space:nowrap}
   input.sm{width:96px;flex:0 0 auto;padding:7px 8px;font-size:13px}
   .hero{margin-top:12px;background:var(--panel);border-radius:5px;padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:14px}
   .hero .big{font-size:54px;font-weight:800;line-height:1;color:var(--gold);min-width:84px;text-align:center;letter-spacing:-2px;font-feature-settings:'tnum' 0;direction:ltr;unicode-bidi:isolate}
@@ -137,8 +142,8 @@
   .toast{position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:88%;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
   .toast.show{opacity:1}
   .empty{color:var(--muted);font-size:13px;line-height:1.9;text-align:center;padding:16px 6px}
-  .banner{background:var(--panel-2);border:1px solid var(--amber);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.95}
-  .banner b{color:var(--amber)}
+  .banner{background:var(--panel-2);border:1px solid var(--gold);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.95}
+  .banner b{color:var(--gold)}
   /* نوار تایمر */
   #tbar{position:fixed;inset-inline:0;bottom:0;z-index:55;background:var(--panel);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
   #tbar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
@@ -503,42 +508,37 @@ function exNotePrev(exId){
 }
 
 /* ================= نماها ================= */
+let draft={};
 function vTrain(){
  const wk=draftWorkout,W=PLAN[wk],adv=deloadAdvice(),ls=lastSession(),nx=nextWorkout();
  const ago=ls?daysBetween(ls.date,today()):null;
- const lastCard=ls?`<div class="last">
-   <div class="big">آخرین جلسه: ${PLAN[ls.workout].title}</div>
-   <div class="muted">${jtext(ls.date)} · ${ago===0?'همین امروز':ago===1?'دیروز':fa(ago)+' روز پیش'}</div>
-   <div class="muted" style="margin-top:4px">نوبت بعدی طبق چرخش: <b style="color:var(--amber)">${PLAN[nx].title}</b></div></div>`:'';
- const opts=Object.keys(PLAN).map(k=>`<option value="${k}" ${k===wk?'selected':''}>${PLAN[k].title}</option>`).join('');
+ const opts=Object.keys(PLAN).map(k=>`<option value="${k}" ${k===wk?'selected':''}>${PLAN[k].title}${k===nx?' (نوبت)':''}</option>`).join('');
+ const dv=(k,def)=>draft[k]!=null?esc(draft[k]):def;
  const body=W.list.map(ex=>{
   const s=suggest(wk,ex),sets=S.deload&&!ex.bw?Math.max(1,Math.ceil(ex.sets/2)):ex.sets;
   const sw=s.w!=null?(S.deload?Math.round(s.w*.9*2)/2:s.w):'';
-  const range=ex.bw?'حداکثر تکرار':`${fa(ex.min)} تا ${fa(ex.max)} تکرار`;
-  const flds=Array.from({length:sets},(_,i)=>`<div class="fld"><label>ست ${fa(i+1)}</label><input class="n" inputmode="text" data-ex="${ex.id}" data-set="${i}" placeholder="—"></div>`).join('');
-  const wf=ex.bw?'':`<div class="fld w"><label>وزنه</label><input class="n" inputmode="text" data-ex="${ex.id}" data-w="1" value="${sw===''?'':fa(sw)}"></div>`;
-  const tips=openTip===ex.id?`<div class="tips"><b>نکات اجرای درست و ایمن</b>${ex.tips.map(t=>'• '+t).join('<br>')}</div>`:'';
+  const range=ex.bw?'حداکثر':`${fa(ex.min)}–${fa(ex.max)}`;
+  const flds=Array.from({length:sets},(_,i)=>`<div class="fld"><label>ست ${fa(i+1)}</label><input class="n" inputmode="text" data-ex="${ex.id}" data-set="${i}" placeholder="—" value="${dv(ex.id+'|'+i,'')}"></div>`).join('');
+  const wf=ex.bw?'':`<div class="fld w"><label>وزنه</label><input class="n" inputmode="text" data-ex="${ex.id}" data-w="1" value="${dv(ex.id+'|w',sw===''?'':fa(sw))}"></div>`;
+  const prev=exNotePrev(ex.id),hasNote=!!(draft[ex.id+'|note']);
   return`<div class="ex">
    <div class="between"><div class="name">${ex.fa}<span class="en">${ex.en}</span></div>
-   <div class="icons"><a class="ico" href="${yt(ex.en)}" target="_blank" rel="noopener" title="ویدیوی حرکت">▶</a><button class="ico" data-tip="${ex.id}" title="نکات اجرا">i</button></div></div>
-   <div class="meta">${fa(sets)} ست · ${range} · استراحت ${ex.rest}${ex.note?' · '+ex.note:''}</div>
-   ${tips}
-   <div class="tip ${s.cls}"><b>${s.head}</b><span class="why">${s.why}</span></div>
-   <div class="sets">${wf}${flds}</div>
-   ${exNotePrev(ex.id)}
-   <textarea class="note exnote" data-exnote="${ex.id}" placeholder="یادداشت این حرکت — مثلاً تنظیم صندلی، درد، حس فرم"></textarea>
-   <button class="restbtn" data-rest="${ex.sec}" data-name="${ex.fa}">ست تمام شد — شروع استراحت ${ex.rest}</button></div>`;
+   <div class="icons"><a class="ico" href="${yt(ex.en)}" target="_blank" rel="noopener" title="ویدیوی حرکت">▶</a><button class="ico" data-tgl="tips" title="نکات اجرا">i</button></div></div>
+   <div class="meta">${fa(sets)} ست × ${range} تکرار · استراحت ${ex.rest}${ex.note?' · '+ex.note:''}</div>
+   <div class="tips hid"><b>نکات اجرا</b>${ex.tips.map(t=>'• '+t).join('<br>')}</div>
+   <div class="tip ${s.cls}" data-tgl="why"><b>${s.head}</b><span class="more">چرا؟</span><span class="why hid">${s.why}</span></div>
+   <div class="sets">${wf}${flds}<button class="ico" data-rest="${ex.sec}" data-name="${ex.fa}" title="شروع استراحت">⏱</button><button class="ico ${prev||hasNote?'on':''}" data-tgl="note" title="یادداشت">✎</button></div>
+   <div class="notebox ${hasNote?'':'hid'}">${prev}<textarea class="note exnote" data-exnote="${ex.id}" style="height:54px;margin-top:6px" placeholder="یادداشت این حرکت">${dv(ex.id+'|note','')}</textarea></div></div>`;
  }).join('');
- return`${lastCard}${adv?`<div class="banner"><b>${adv.due?'وقت هفته دیلود':'وضعیت دیلود'}</b><br>${adv.text}</div>`:''}
- <div class="card">
-  <div class="between" style="margin-bottom:10px"><select id="wsel" style="width:auto;flex:1">${opts}</select>
-  <button class="ghost ${S.deload?'on':''}" id="dl">${S.deload?'دیلود ✓':'دیلود'}</button></div>
-  <button class="act" id="startw" style="margin-bottom:8px">${sessionStart?'تمرین در جریان است':'شروع تمرین'}</button>
-  <div class="muted">امروز ${jtext(today())}. ${S.deload?'دیلود فعال است: نصف ست‌ها و حدود ۱۰٪ سبک‌تر.':'هر ست را با ۱ تا ۳ تکرار ذخیره تمام کن.'}</div>
- </div>
+ const dl=adv?`<div class="last" style="${adv.due?'color:var(--gold)':''}">${adv.due?'⚠ وقت هفته دیلود است.':'دیلود: '}${adv.due?'':adv.text.split('. ').slice(-1)[0]}</div>`:'';
+ return`<div class="card">
+  <div class="row" style="flex-wrap:nowrap"><select id="wsel" style="flex:1">${opts}</select>
+  <button class="ghost ${S.deload?'on':''}" id="dl">${S.deload?'دیلود ✓':'دیلود'}</button>
+  <button class="act" id="startw" style="width:auto;padding:9px 12px">${sessionStart?'در جریان':'شروع'}</button></div>
+  ${ls?`<div class="last">آخرین: ${PLAN[ls.workout].title} · ${ago===0?'امروز':ago===1?'دیروز':fa(ago)+' روز پیش'} · نوبت بعد: <b style="color:var(--gold)">${PLAN[nx].title}</b>${S.deload?' · دیلود فعال: نصف ست، ۱۰٪ سبک‌تر':''}</div>`:''}${dl}</div>
  <div class="card">${body}</div>
  <button class="act" id="savew">ثبت جلسه ${W.title}</button>
- <div class="muted" style="text-align:center;margin-top:8px">${fa(S.sessions.length)} جلسه ثبت شده</div>`;
+ <div class="muted" style="text-align:center;margin-top:6px">${fa(S.sessions.length)} جلسه ثبت شده</div>`;
 }
 
 function dietMealsFor(d){
@@ -552,24 +552,21 @@ function vDiet(){
  const rows=M.meals.map(m=>{const st=log[m.id];
   return`<div class="meal ${st===true?'done':st===false?'skip':''}" data-meal="${m.id}">
    <div class="box">${st===true?'✓':st===false?'✕':''}</div>
-   <div style="flex:1"><div class="t">${m.t}</div><div class="d">${m.d}</div>${m.air?`<div class="air">هواپز نینجا: ${m.air}</div>`:''}${m.alt?`<div class="alt">جایگزین: ${m.alt}</div>`:''}</div>
+   <div style="flex:1;min-width:0"><div class="between"><div class="t">${m.t}</div>${m.air||m.alt?'<button class="tmr" data-mtgl="1">جزئیات</button>':''}</div><div class="d">${m.d}</div>${m.air?`<div class="air mx hid">هواپز: ${m.air}</div>`:''}${m.alt?`<div class="alt mx hid">جایگزین: ${m.alt}</div>`:''}</div>
    <div class="kcal">${fa(m.k)} کالری<br>${fa(m.p)} گرم پروتئین</div></div>`}).join('');
  const done=M.meals.filter(m=>log[m.id]===true),k=done.reduce((a,m)=>a+m.k,0),p=done.reduce((a,m)=>a+m.p,0);
  const tk=M.meals.reduce((a,m)=>a+m.k,0),tp=M.meals.reduce((a,m)=>a+m.p,0);
  return`<div class="card">
-  <h2>رژیم روزانه</h2>
-  <div class="muted">${M.mode==='train'?'روز تمرین: وی قبل و بعد تمرین.':'روز استراحت: بدون وی؛ همان پروتئین از غذای اصلی تأمین می‌شود.'} مجموع این برنامه ${fa(tk)} کالری و ${fa(tp)} گرم پروتئین.</div>
-  <div style="margin-top:10px">${jpicker('diet',d)}</div>
-  <div class="between" style="margin-top:8px">
-   <div class="muted">${jtext(d)}${M.auto?(M.trained?' · جلسه ثبت شده':' · جلسه‌ای ثبت نشده'):' · دستی'}</div>
-   <button class="ghost" id="modetog">${M.mode==='train'?'روز تمرین':'روز استراحت'}</button></div>
+  <div class="between"><h2 style="margin:0">رژیم روزانه</h2><button class="ghost" id="modetog">${M.mode==='train'?'روز تمرین':'روز استراحت'}</button></div>
+  <div class="muted">${fa(tk)} کالری · ${fa(tp)} گرم پروتئین${M.mode==='train'?' · با وی قبل و بعد تمرین':''}</div>
+  <div style="margin-top:8px">${jpicker('diet',d)}</div>
  </div>
  <div class="card">${rows}</div>
  <div class="card"><div class="row">
   <div class="stat"><b>${fa(k)}</b><small>کالری رعایت‌شده</small></div>
   <div class="stat"><b>${fa(p)}</b><small>گرم پروتئین</small></div>
   <div class="stat"><b>${fa(done.length)} از ${fa(M.meals.length)}</b><small>وعده رعایت‌شده</small></div></div>
-  <div class="muted" style="margin-top:10px">یک بار زدن روی وعده یعنی رعایت شد، بار دوم یعنی نشد، بار سوم پاک می‌کند. اگر جلسه تمرین را ثبت کنی، برنامه همان روز خودکار به حالت روز تمرین می‌رود.</div></div>`;
+  <div class="muted" style="margin-top:6px">یک بار ✓، دو بار ✕، سه بار پاک.</div></div>`;
 }
 
 /* ================= امتیاز سالم‌زیستی ================= */
@@ -642,7 +639,7 @@ function progBlock(ws,big){
   :`<div class="muted" style="margin-top:6px">${fa(left)} امتیاز تا تارگت هفته.${W.carryIn?` ${fa(W.carryIn)} امتیاز از هفته قبل آوردی.`:''} امتیاز هر هفته فقط وقتی به تارگت برسد قابل خرج می‌شود.</div>`;
  return`<div class="prog ${big?'big':''} ${W.hit?'full':''}"><i style="width:${q}%"></i><span>${fa(W.eff)} از ${fa(W.t)}</span><span class="on" style="clip-path:inset(0 0 0 ${100-q}%)">${fa(W.eff)} از ${fa(W.t)}</span></div>${big?msg:(W.hit?`<div class="tayeb sm">${TAYEB}</div>`:'')}`;
 }
-function ptsColor(d){if(d>today()||(S.ptsStart&&d<S.ptsStart))return 'var(--panel-2)';const p=dayPts(d),g=dayGoal();return p>=g?'#8FBF9F':p>=g/2?'#FF9F0A':(p>0||p<0||d<today())?'#FF453A':'var(--panel-2)'}
+function ptsColor(d){if(d>today()||(S.ptsStart&&d<S.ptsStart))return 'var(--panel-2)';const p=dayPts(d),g=dayGoal();return p>=g?'#8FBF9F':p>=g/2?'#B8860B':(p>0||p<0||d<today())?'#FF453A':'var(--panel-2)'}
 function streak(){let n=0,d=today();if(dayPts(d)<dayGoal())d=addDays(d,-1);
  for(let i=0;i<400;i++){if(S.ptsStart&&d<S.ptsStart)break;if(dayPts(d)>=dayGoal()){n++;d=addDays(d,-1)}else break}return n}
 function vHabits(){
@@ -819,7 +816,7 @@ function vReport(){
  const perBars=Object.keys(per).map(id=>{const x=per[id],q=Math.round(x.o/x.t*100);
   return`<div class="mrow" style="border:0;padding:7px 0"><div class="between"><span>${MEAL_NAME[id]||id}</span><span class="muted">${fa(q)}٪</span></div><div class="bar"><i style="width:${q}%"></i></div></div>`}).join('')||`<div class="empty">هنوز وعده‌ای ثبت نشده.</div>`;
  const strip=dts.slice(-14).map(d=>{const l=S.diet[d],M=dietMealsFor(d).meals,v=M.filter(m=>l[m.id]===true).length,n=M.filter(m=>l[m.id]!==undefined).length,q=n?v/n:0;
-  return`<i style="background:${q>=.8?'#8FBF9F':q>=.5?'#FF9F0A':'#FF453A'}" title="${jshort(d)}"></i>`}).join('');
+  return`<i style="background:${q>=.8?'#8FBF9F':q>=.5?'#B8860B':'#FF453A'}" title="${jshort(d)}"></i>`}).join('');
  const exOpts=[];Object.keys(PLAN).forEach(k=>PLAN[k].list.forEach(e=>{if(!e.bw)exOpts.push(`<option value="${k}|${e.id}">${e.fa}</option>`)}));
  const sel=$('#exsel')?$('#exsel').value:'upperA|bench',parts=sel.split('|'),pk=parts[0],pe=parts[1];
  const lpts=history(pk,pe).slice().reverse().map(s=>({x:s.date,y:s.e[pe].weight})).filter(p=>p.y!=null);
@@ -836,7 +833,7 @@ function vReport(){
   <div style="margin-top:12px">${perBars}</div></div>
  ${habReport()}
  <div class="card"><h2>وزن</h2>${line(wpts,'#E8B28C','کیلوگرم')}</div>
- <div class="card"><h2>دور کمر</h2>${line(cpts,'#FF9F0A','سانتی‌متر')}
+ <div class="card"><h2>دور کمر</h2>${line(cpts,'#B8860B','سانتی‌متر')}
   <div class="muted" style="margin-top:8px">در بازسازی ترکیب بدنی، دور کمر معیار درست‌تری از وزن است.</div></div>
  <div class="card"><h2>پیشرفت وزنه</h2><select id="exsel" style="margin-bottom:6px">${exOpts.join('')}</select>${line(lpts,'#8FBF9F','کیلوگرم وزنه')}</div>
  <div class="card"><h2>خروجی برای تحلیل</h2>
@@ -863,7 +860,7 @@ $('#hpts').addEventListener('click',()=>{tab='habits';habDate=today();render()})
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;openTip=null;pendDel=null;pendSpend=null;render()});
 document.addEventListener('change',async e=>{
  const t=e.target;
- if(t.id==='wsel'){draftWorkout=t.value;openTip=null;render();return}
+ if(t.id==='wsel'){draftWorkout=t.value;draft={};render();return}
  if(t.dataset&&t.dataset.tp){const T=taskById(t.dataset.tp),v=num(t.value);if(T&&v!=null){T.p=v;await save();toast('امتیاز به‌روز شد');render()}return}
  if(t.dataset&&t.dataset.tmin){const T=taskById(t.dataset.tmin),v=num(t.value);if(T){if(v>0)T.min=Math.round(v);else delete T.min;await save();toast('تایمر به‌روز شد');render()}return}
  if(t.dataset&&t.dataset.note&&!document.querySelector(`[data-savenote="${t.dataset.note}"]`)){const v=t.value.trim();if(v)S.notes[t.dataset.note]=v;else delete S.notes[t.dataset.note];await save();toast('توضیح ذخیره شد');return}
@@ -888,7 +885,14 @@ document.addEventListener('click',async e=>{
   return;
  }
  if(t.id==='startw'){sessionStart=sessionStart||Date.now();paint();toast('تمرین شروع شد');return}
- if(t.dataset&&t.dataset.tip){openTip=openTip===t.dataset.tip?null:t.dataset.tip;render();return}
+ const tg=t.closest&&t.closest('[data-tgl]');
+ if(tg&&tab==='train'){const ex=tg.closest('.ex'),k=tg.dataset.tgl;
+  if(k==='tips')ex.querySelector('.tips').classList.toggle('hid');
+  else if(k==='why')ex.querySelector('.why').classList.toggle('hid');
+  else if(k==='note'){ex.querySelector('.notebox').classList.toggle('hid');}
+  return}
+ const mt=t.closest&&t.closest('[data-mtgl]');
+ if(mt){mt.closest('.meal').querySelectorAll('.mx').forEach(x=>x.classList.toggle('hid'));mt.textContent=mt.textContent==='جزئیات'?'بستن':'جزئیات';return}
  if(t.id==='dl'){S.deload=!S.deload;if(S.deload)S.lastDeload=today();await save();render();return}
  if(t.id==='savew'){
   const wk=draftWorkout,ent={},missing=[];
@@ -913,7 +917,7 @@ document.addEventListener('click',async e=>{
   S.sessions.push({date:today(),workout:wk,e:ent});
   S.sessions.sort((a,b)=>a.date<b.date?-1:1);
   sessionStart=null;restEnd=null;
-  await save();toast('جلسه ثبت شد');draftWorkout=nextWorkout();render();return;
+  await save();toast('جلسه ثبت شد');draft={};draftWorkout=nextWorkout();render();return;
  }
  if(t.id==='saveb'){
   const rec={date:bodyDate};let any=false;
@@ -1024,7 +1028,9 @@ function faNode(n){
   n.childNodes.forEach(faNode)}
 }
 new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')faNode(m.target);else m.addedNodes.forEach(faNode)})).observe(document.body,{subtree:true,childList:true,characterData:true});
-document.addEventListener('input',e=>{const t=e.target;if(t.nodeName!=='INPUT'||!/[0-9]/.test(t.value))return;
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset){if(t.dataset.ex)draft[t.dataset.ex+'|'+(t.dataset.w?'w':t.dataset.set)]=t.value;else if(t.dataset.exnote)draft[t.dataset.exnote+'|note']=t.value}
+if(t.nodeName!=='INPUT'||!/[0-9]/.test(t.value))return;
  const a=t.selectionStart,b=t.selectionEnd;t.value=t.value.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);try{t.setSelectionRange(a,b)}catch(_){}});
 faNode(document.body);
 load().then(render);
