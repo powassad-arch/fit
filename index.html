@@ -140,6 +140,12 @@
   .prog.big span.on{color:#000}
   .tayeb{margin-top:12px;text-align:center;font-size:20px;font-weight:800;color:var(--gold)}
   .tayeb.sm{font-size:13px;margin-top:6px;text-align:start}
+  .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:0 0 auto}
+  .seg button{background:transparent;border:0;color:var(--muted);font:inherit;font-size:12.5px;padding:8px 11px;cursor:pointer}
+  .seg button.on.pos{background:var(--green);color:#000;font-weight:700}
+  .seg button.on.neg{background:var(--red);color:#000;font-weight:700}
+  .addbtn.pos{color:var(--green);border-color:var(--green)}
+  .addbtn.neg{color:var(--red);border-color:var(--red)}
   .toast{position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:88%;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
   .toast.show{opacity:1}
   .empty{color:var(--muted);font-size:13px;line-height:1.9;text-align:center;padding:16px 6px}
@@ -577,7 +583,7 @@ const taskById=id=>S.tasks.find(x=>x.id===id);
 const hasSession=d=>S.sessions.some(s=>s.date===d);
 const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const sgn=n=>'\u2066'+(n>0?'+':n<0?'−':'')+fa(Math.abs(n))+'\u2069';
-let pendDel=null,pendSpend=null,showLib=false;
+let addSign=1,pendDel=null,pendSpend=null,showLib=false;
 function planIds(d){
  const P=S.plan[d]||{},hide=P.hide||[],ids=[];
  S.tasks.forEach(x=>{if(x.daily&&!hide.includes(x.id))ids.push(x.id)});
@@ -681,10 +687,12 @@ function vHabits(){
  const lockCard=pend.length?`<div class="card">${noteBox(pend[0],true)}${pend.length>1?`<div class="muted">${fa(pend.length-1)} روز دیگر هم توضیح می‌خواهد.</div>`:''}</div>`:'';
  const rows=wrow+(pos.map(rowOf).join('')||`<div class="empty">برای امروز تسکی انتخاب نشده. از «امتیازآوری» اضافه کن.</div>`)+
   `<div class="cat" style="color:var(--red)">منفی‌ها — اگر اتفاق افتاد یک بار بزن</div>${negs.map(rowOf).join('')}
-  <div class="row" style="margin-top:8px"><input id="nnname" placeholder="کار منفی جدید — مثلاً بیدار ماندن بعد از ۱۲" style="flex:1 1 100%">
-   <input id="nnpts" class="n sm" style="width:64px" inputmode="text" placeholder="امتیاز">
+  <div class="cat" style="color:var(--muted)">تسک جدید</div>
+  <div class="row"><input id="nnname" placeholder="مثلاً ۲۰ دقیقه نرمش، یا بیدار ماندن بعد از ۱۲" style="flex:1 1 100%">
+   <div class="seg"><button data-sign="1" class="${addSign>0?'on pos':''}">مثبت</button><button data-sign="-1" class="${addSign<0?'on neg':''}">منفی</button></div>
+   <input id="nnpts" class="n sm" style="width:58px" inputmode="text" placeholder="امتیاز">
    <select id="nnkind" style="width:auto;flex:1"><option value="check">یک‌بار در روز</option><option value="count">هر بار</option></select>
-   <button class="ghost" id="nnadd" style="color:var(--red);border-color:var(--red)">افزودن منفی</button></div>`;
+   <button class="ghost addbtn ${addSign>0?'pos':'neg'}" id="nnadd">${addSign>0?'افزودن مثبت':'افزودن منفی'}</button></div>`;
  const week=Array.from({length:7},(_,i)=>{const x=addDays(ws,i);return`<div class="${x===today()?'today':''}" data-hday="${x}"><i class="${ptsColor(x).startsWith('var')?'dim':''}" style="background:${ptsColor(x)}">${x<=today()&&(!S.ptsStart||x>=S.ptsStart)?(dayPts(x)<0?sgn(dayPts(x)):fa(dayPts(x))):''}</i>${WD[i].slice(0,1)}${S.notes&&S.notes[x]?' ✎':''}</div>`}).join('');
  const notIn=S.tasks.filter(x=>!ids.includes(x.id));
  const libRow=x=>`<div class="hab"><div style="flex:1"><div class="t">${esc(x.t)}</div>
@@ -969,8 +977,10 @@ document.addEventListener('click',async e=>{
   const k=kind==='count'?((P.q||{})[id]||1):1;addOne(k);delete S.timers[id];P.sel=[];if(P.q)delete P.q[id];
   if(T&&T.auto==='gym')S.dietMode[habDate]='train';
   await save();render();toast(sgn((T?T.p:0)*k)+' امتیاز');return}
+ if(dsx.sign){addSign=+dsx.sign;document.querySelectorAll('[data-sign]').forEach(b=>{b.className=(+b.dataset.sign===addSign)?('on '+(addSign>0?'pos':'neg')):''});
+  const ab=$('#nnadd');if(ab){ab.className='ghost addbtn '+(addSign>0?'pos':'neg');ab.textContent=addSign>0?'افزودن مثبت':'افزودن منفی'}return}
  if(t.id==='nnadd'){const n=$('#nnname').value.trim(),v=num($('#nnpts').value);if(!n||v==null||v===0){toast('نام و امتیاز را وارد کن');return}
-  S.tasks.push({id:'n'+Date.now().toString(36),t:n,p:-Math.abs(v),kind:$('#nnkind').value,daily:true});await save();toast('کار منفی اضافه شد');render();return}
+  S.tasks.push({id:(addSign>0?'t':'n')+Date.now().toString(36),t:n,p:addSign*Math.abs(v),kind:$('#nnkind').value,daily:true});await save();toast(addSign>0?'تسک مثبت اضافه شد':'کار منفی اضافه شد');addSign=1;render();return}
  if(dsx.unplan){const id=dsx.unplan,P=PL(),T=taskById(id);if(P.done)delete P.done[id];P.add=(P.add||[]).filter(x=>x!==id);
   if((T&&T.daily)||(id==='gym'&&hasSession(habDate))){P.hide=P.hide||[];if(!P.hide.includes(id))P.hide.push(id)}await save();render();return}
  if(dsx.plan){const id=dsx.plan,P=PL();P.add=P.add||[];if(!P.add.includes(id))P.add.push(id);if(P.hide)P.hide=P.hide.filter(x=>x!==id);await save();render();return}
