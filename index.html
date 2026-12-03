@@ -28,7 +28,13 @@
   header{padding:calc(14px + env(safe-area-inset-top)) 0 8px}
   h1{font-size:19px;margin:0 0 2px;font-weight:700;letter-spacing:-.2px}
   .sub{color:var(--muted);font-size:12.5px}
-  nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;position:sticky;top:env(safe-area-inset-top);background:linear-gradient(var(--bg) 78%,transparent);z-index:20}
+  .stick{position:sticky;top:env(safe-area-inset-top);z-index:20;background:var(--bg);padding-bottom:8px;margin-bottom:4px}
+  nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px}
+  #mini{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px;margin-top:6px;cursor:pointer}
+  #mini.hid{display:none}
+  #mini b{font-size:20px;color:var(--gold);min-width:34px;text-align:center;letter-spacing:-1px}
+  #mini .prog{flex:1;margin:0;height:8px}
+  #mini small{color:var(--muted);font-size:11.5px;white-space:nowrap}
   nav button{flex:0 0 auto;background:var(--panel);color:var(--muted);border:1px solid transparent;border-radius:999px;padding:9px 15px;font:inherit;font-size:13.5px;cursor:pointer}
   nav button.on{background:var(--ink);color:var(--bg);font-weight:700}
   .card{background:var(--panel);border-radius:var(--r);padding:12px;margin-bottom:10px;border:1px solid var(--line)}
@@ -171,14 +177,14 @@
     <div class="sub">۲۰۰۰ کالری · ۱۵۰ گرم پروتئین</div>
     <div id="hpts" class="hero"></div>
   </header>
-  <nav>
+  <div class="stick"><nav>
     <button data-t="habits" class="on">امتیاز</button>
     <button data-t="train">تمرین</button>
     <button data-t="diet">رژیم</button>
     <button data-t="shop">خرید</button>
     <button data-t="body">اندازه‌ها</button>
     <button data-t="report">گزارش</button>
-  </nav>
+  </nav><div id="mini" class="hid"></div></div>
   <main id="view"></main>
 </div>
 <div id="tbar" class="hide"><div class="in" id="tin"></div></div>
@@ -349,6 +355,8 @@ const SEED_SESSIONS=[{"date":"2026-08-09","workout":"upperA","e":{"bench":{"weig
 const SEED_LAST_DELOAD="2026-11-15";
 const SEED_BODY=[{"date":"2026-10-16","weight":87,"waist":103,"arm":35,"thigh":66},{"date":"2026-10-22","weight":86,"waist":102}];
 const SEED_DIET={"2026-10-08":{"pre":true,"whey":true,"breakfast":false},"2026-10-09":{"breakfast":true,"snack1":true,"lunch":true,"snack2":true,"dinner":true},"2026-10-20":{"breakfast":true,"snack1":false,"lunch":true,"dinner":true,"snack":true}};
+const SEED_PLAN={"2026-12-02":{"done":{"diet":{"n":1,"p":-10,"t":"رعایت رژیم (حداقل ۸۰٪ وعده‌ها)","fail":true},"bedroom":{"n":1,"p":2,"t":"گوشی و لپ‌تاپ شب بیرون از اتاق خواب"},"focus":{"n":1,"p":3,"t":"کار متمرکز (با تارگت زمانی)"}},"sel":[],"q":{}}};
+const SEED_NOTES={"2026-12-02":"روز‌ اول بود و تازه شروع کردم"};
 const SEED_DIETMODE={"2026-10-09":"rest"};
 
 /* ================= وضعیت ================= */
@@ -399,6 +407,13 @@ async function load(){
   Object.keys(SEED_DIETMODE).forEach(d=>{if(!S.dietMode[d])S.dietMode[d]=SEED_DIETMODE[d]});
   if(!S.lastDeload||S.lastDeload<SEED_LAST_DELOAD)S.lastDeload=SEED_LAST_DELOAD;
   S.seedVer=4;await save();
+ }
+ if(S.seedVer<5){/* پشتیبان ۱۲ آذر: برنامه و توضیح روزها + topic اعلان */
+  Object.keys(SEED_PLAN).forEach(d=>{if(!S.plan[d]||!Object.keys(S.plan[d].done||{}).length)S.plan[d]=JSON.parse(JSON.stringify(SEED_PLAN[d]))});
+  Object.keys(SEED_NOTES).forEach(d=>{if(!S.notes[d])S.notes[d]=SEED_NOTES[d]});
+  if(!S.ptsStart)S.ptsStart=PTS_START;
+  if(!S.ntfy||!S.ntfy.topic)S.ntfy={on:true,topic:'PAPP'};
+  S.seedVer=5;await save();
  }
  draftWorkout=nextWorkout();
 }
@@ -724,7 +739,11 @@ function vHabits(){
  <div class="card"><div class="between"><h2 style="margin:0">امتیازآوری</h2><button class="ghost" id="libtog">${showLib?'بستن':'ویرایش و افزودن'}</button></div>
   <div class="muted" style="margin-top:6px">«هر روز» یعنی خودکار در برنامه هر روز می‌آید. «تایمر» به دقیقه است؛ خالی یعنی بدون تایمر. «دوطرفه» یعنی یا مثبت می‌گیری یا ۱٫۵ برابرش منفی (گرد به پایین)؛ اگر تا آخر روز تیک نخورد منفی حساب می‌شود.</div>
   <div class="hab ${S.iosShortcut?'done':''}" style="border-top:0"><div class="box" data-ios="1"></div><div style="flex:1"><div class="t">تایمرها همزمان در Timer آیفون هم شروع شوند</div>
-   <div class="d">برای نوتیفیکیشن حتی وقتی اپ بسته است. یک بار یک Shortcut به اسم «Fit Timer» بساز با یک اکشن: Start Timer برای «Shortcut Input» دقیقه.</div></div></div>
+   <div class="d">شمارش معکوس روی صفحه قفل گوشی (بدون اسم تسک). یک بار یک Shortcut به اسم «Fit Timer» بساز با یک اکشن: Start Timer برای «Shortcut Input» دقیقه.</div></div></div>
+  <div class="hab ${S.ntfy&&S.ntfy.on?'done':''}" style="border-top:0"><div class="box" data-ntfy="1"></div><div style="flex:1"><div class="t">نوتیفیکیشن پایان تایمر با اپ ntfy</div>
+   <div class="d">با اسم تسک؛ حتی وقتی اپ بسته یا گوشی قفل است. شروع تایمر هم یک اعلان «در حال انجام» می‌فرستد که تا پایان روی صفحه قفل می‌ماند.</div>
+   ${S.ntfy&&S.ntfy.on?`<div class="d" style="margin-top:6px;color:var(--ink)">۱. اپ <b>ntfy</b> را از App Store نصب کن. ۲. ‏+ بزن و این topic را Subscribe کن (سرور پیش‌فرض ntfy.sh):</div>
+   <div class="row" style="margin-top:6px;flex-wrap:nowrap"><input id="nttopic" value="${esc(S.ntfy.topic)}" style="direction:ltr;font-size:12.5px"><button class="ghost" id="ntcopy">کپی</button><button class="ghost" id="nttest">تست</button></div>`:''}</div></div>
   ${showLib?`${lib}
   <div class="hab" style="flex-wrap:wrap"><input id="ntname" placeholder="تسک جدید — مثلاً ۲۰ دقیقه نرمش" style="flex:1 1 100%">
    <input id="ntpts" class="n sm" style="width:70px" inputmode="text" placeholder="امتیاز">
@@ -864,6 +883,30 @@ function render(){
    ?(()=>{const g=dayGoal(),q=Math.max(0,Math.min(100,Math.round(tp/g*100)));return`<div class="big ${tp<0?'neg':''}">${tp<0?sgn(tp):fa(tp)}</div><div style="flex:1"><div class="lb">امتیازهای امروز از ${fa(g)}</div><div class="prog ${tp>=g?'full':''}"><i style="width:${q}%"></i></div><div class="sm2">امتیاز هفته: ${fa(Wk.eff)} از ${fa(Wk.t)}</div></div>`})()
    :`<div class="big ${tp<0?'neg':''}">${tp<0?sgn(tp):fa(tp)}</div><div style="flex:1"><div class="lb">امتیازهای امروز تا الآن</div><div class="sm2">امروز روز آزمایشی است و در هفته حساب نمی‌شود. شمارش واقعی از ${jtext(S.ptsStart)}.</div></div>`}
  paint();
+ paintMini();syncPush();
+}
+function paintMini(){
+ if(!S.tasks)return;const tp=dayPtsRaw(today()),g=dayGoal(),q=Math.max(0,Math.min(100,Math.round(tp/g*100))),W=wkInfo(weekStart(today()));
+ $('#mini').innerHTML=`<b class="${tp<0?'neg':''}">${tp<0?sgn(tp):fa(tp)}</b><div class="prog ${tp>=g?'full':''}"><i style="width:${q}%"></i></div><small>امروز از ${fa(g)} · هفته ${fa(W.eff)} از ${fa(W.t)}</small>`;
+}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>$('#mini').classList.toggle('hid',e.isIntersecting))).observe($('#hpts'));
+$('#mini').addEventListener('click',()=>{tab='habits';habDate=today();render();scrollTo({top:0,behavior:'smooth'})});
+/* ================= نوتیفیکیشن تایمر با ntfy (حتی وقتی اپ بسته یا گوشی قفل است) ================= */
+const NTFY='https://ntfy.sh/';
+function ntfyPost(path,params,body){try{return fetch(NTFY+path+'?'+new URLSearchParams(params),{method:'POST',body}).then(r=>r.ok).catch(()=>false)}catch(_){return Promise.resolve(false)}}
+function ntfyDel(path){try{fetch(NTFY+path,{method:'DELETE'}).catch(()=>{})}catch(_){}}
+const hhmm=t=>{const d=new Date(t);return fa(d.getHours())+':'+fa(pad(d.getMinutes()))};
+function syncPush(){
+ if(!S.ntfy||!S.ntfy.on||!S.ntfy.topic)return;
+ const P=S.pushed||(S.pushed={}),now=Date.now(),top=S.ntfy.topic;let ch=false;const res={};
+ Object.keys(P).forEach(id=>{const tm=S.timers[id];
+  if(!tm||tm.paused||Math.abs(tm.end-P[id].end)>2000){ntfyDel(top+'/'+P[id].seq);if(tm&&!tm.paused)res[id]=1;delete P[id];ch=true}});
+ Object.keys(S.timers||{}).forEach(id=>{const tm=S.timers[id];if(tm.paused||P[id])return;const secs=Math.round((tm.end-now)/1000);if(secs<10)return;
+  const name=tm.t||(taskById(id)||{}).t||'تایمر',seq=('f'+id+'_'+Math.floor(tm.end/1000)).replace(/[^A-Za-z0-9_-]/g,'').slice(0,60);
+  ntfyPost(top+'/'+seq,{title:'⏰ زمان تمام شد: '+name,delay:secs+'s',tags:'alarm_clock',priority:'5'},name+' تمام شد — برو تیکش را بزن.');
+  if(!res[id])ntfyPost(top,{title:'⏳ در حال انجام: '+name,tags:'hourglass_flowing_sand'},'تا ساعت '+hhmm(tm.end)+' ('+fa(Math.round(secs/60))+' دقیقه)');
+  P[id]={seq,end:tm.end};ch=true});
+ if(ch)save();
 }
 $('#hpts').addEventListener('click',()=>{tab='habits';habDate=today();render()});
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;openTip=null;pendDel=null;pendSpend=null;render()});
@@ -873,6 +916,7 @@ document.addEventListener('change',async e=>{
  if(t.dataset&&t.dataset.tp){const T=taskById(t.dataset.tp),v=num(t.value);if(T&&v!=null){T.p=v;await save();toast('امتیاز به‌روز شد');render()}return}
  if(t.dataset&&t.dataset.tmin){const T=taskById(t.dataset.tmin),v=num(t.value);if(T){if(v>0)T.min=Math.round(v);else delete T.min;await save();toast('تایمر به‌روز شد');render()}return}
  if(t.dataset&&t.dataset.note&&!document.querySelector(`[data-savenote="${t.dataset.note}"]`)){const v=t.value.trim();if(v)S.notes[t.dataset.note]=v;else delete S.notes[t.dataset.note];await save();toast('توضیح ذخیره شد');return}
+ if(t.id==='nttopic'){const v=t.value.trim().replace(/[^A-Za-z0-9_-]/g,'');if(v){S.ntfy.topic=v;S.pushed={};await save();toast('topic ذخیره شد')}render();return}
  if(t.id==='ptarget'){const v=num(t.value);if(v>0){S.target=Math.round(v);await save();toast('تارگت هفتگی: '+fa(S.target));render()}return}
  if(t.dataset.jp){
   const which=t.dataset.jp,cur=jparts(which==='diet'?dietDate:which==='hab'?habDate:bodyDate),vals={};
@@ -988,6 +1032,9 @@ document.addEventListener('click',async e=>{
  if(dsx.pin){const T=taskById(dsx.pin);if(T){T.daily=!T.daily;await save();render()}return}
  if(dsx.tdel){if(pendDel!==dsx.tdel){pendDel=dsx.tdel;render();return}S.tasks=S.tasks.filter(x=>x.id!==dsx.tdel);pendDel=null;await save();render();return}
  if(dsx.ios){S.iosShortcut=!S.iosShortcut;await save();render();return}
+ if(dsx.ntfy){S.ntfy=S.ntfy||{};S.ntfy.on=!S.ntfy.on;if(!S.ntfy.topic){const a='abcdefghijkmnpqrstuvwxyz23456789';S.ntfy.topic='fit-'+Array.from({length:14},()=>a[Math.floor(Math.random()*a.length)]).join('')}await save();render();return}
+ if(t.id==='ntcopy'){try{await navigator.clipboard.writeText(S.ntfy.topic);toast('topic کپی شد')}catch(_){toast(S.ntfy.topic)}return}
+ if(t.id==='nttest'){const ok=await ntfyPost(S.ntfy.topic,{title:'✅ تست اعلان',tags:'white_check_mark'},'اگر این را می‌بینی، نوتیفیکیشن تایمرها کار می‌کند.');toast(ok?'فرستاده شد؛ گوشی را چک کن':'ارسال نشد؛ اینترنت یا دسترسی به ntfy.sh را چک کن');return}
  if(t.id==='libtog'){showLib=!showLib;pendDel=null;render();return}
  if(t.id==='ntadd'){const n=$('#ntname').value.trim(),v=num($('#ntpts').value);if(!n||v==null){toast('نام و امتیاز را وارد کن');return}
   const id='t'+Date.now().toString(36),sg=+$('#ntsign').value,mn=num($('#ntmin').value);S.tasks.push({id,t:n,p:sg*Math.abs(v),kind:$('#ntkind').value,daily:true,...(mn>0&&sg>0?{min:Math.round(mn)}:{})});const P=PL();P.add=P.add||[];P.add.push(id);await save();toast('اضافه شد — هر روز در برنامه می‌آید');render();return}
