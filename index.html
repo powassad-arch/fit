@@ -371,6 +371,8 @@ const HAS_CS=typeof window!=='undefined'&&window.storage&&typeof window.storage.
 async function rawSet(v){if(HAS_CS)return window.storage.set(KEY,v);localStorage.setItem(KEY,v)}
 async function rawGet(){if(HAS_CS){const r=await window.storage.get(KEY);return r&&r.value}return localStorage.getItem(KEY)}
 async function save(){try{await rawSet(JSON.stringify(S))}catch(e){toast('ذخیره انجام نشد')}}
+function newTopic(){const a='abcdefghijkmnpqrstuvwxyz23456789',r=new Uint8Array(22);try{crypto.getRandomValues(r)}catch(_){for(let i=0;i<22;i++)r[i]=Math.random()*256}
+ return 'fit-'+Array.from(r,x=>a[x%a.length]).join('')}
 async function load(){
  try{const v=await rawGet();if(v)S=Object.assign(S,JSON.parse(v))}catch(e){}
  if(!S.shop)S.shop=SHOP.flatMap(g=>g.i.map(n=>({c:g.c,n,done:false})));
@@ -412,9 +414,10 @@ async function load(){
   Object.keys(SEED_PLAN).forEach(d=>{if(!S.plan[d]||!Object.keys(S.plan[d].done||{}).length)S.plan[d]=JSON.parse(JSON.stringify(SEED_PLAN[d]))});
   Object.keys(SEED_NOTES).forEach(d=>{if(!S.notes[d])S.notes[d]=SEED_NOTES[d]});
   if(!S.ptsStart)S.ptsStart=PTS_START;
-  if(!S.ntfy||!S.ntfy.topic)S.ntfy={on:true,topic:'PAPP'};
   S.seedVer=5;await save();
  }
+ /* topic اعلان: تصادفی و فقط روی همین گوشی ساخته می‌شود، نه داخل فایل عمومی گیت‌هاب */
+ if(!S.ntfy||!S.ntfy.topic||S.ntfy.topic==='PAPP'){S.ntfy={on:true,topic:newTopic()};S.pushed={};await save()}
  draftWorkout=nextWorkout();
 }
 function lastSession(){return S.sessions.length?S.sessions[S.sessions.length-1]:null}
@@ -1032,7 +1035,7 @@ document.addEventListener('click',async e=>{
  if(dsx.pin){const T=taskById(dsx.pin);if(T){T.daily=!T.daily;await save();render()}return}
  if(dsx.tdel){if(pendDel!==dsx.tdel){pendDel=dsx.tdel;render();return}S.tasks=S.tasks.filter(x=>x.id!==dsx.tdel);pendDel=null;await save();render();return}
  if(dsx.ios){S.iosShortcut=!S.iosShortcut;await save();render();return}
- if(dsx.ntfy){S.ntfy=S.ntfy||{};S.ntfy.on=!S.ntfy.on;if(!S.ntfy.topic){const a='abcdefghijkmnpqrstuvwxyz23456789';S.ntfy.topic='fit-'+Array.from({length:14},()=>a[Math.floor(Math.random()*a.length)]).join('')}await save();render();return}
+ if(dsx.ntfy){S.ntfy=S.ntfy||{};S.ntfy.on=!S.ntfy.on;if(!S.ntfy.topic)S.ntfy.topic=newTopic();await save();render();return}
  if(t.id==='ntcopy'){try{await navigator.clipboard.writeText(S.ntfy.topic);toast('topic کپی شد')}catch(_){toast(S.ntfy.topic)}return}
  if(t.id==='nttest'){const ok=await ntfyPost(S.ntfy.topic,{title:'✅ تست اعلان',tags:'white_check_mark'},'اگر این را می‌بینی، نوتیفیکیشن تایمرها کار می‌کند.');toast(ok?'فرستاده شد؛ گوشی را چک کن':'ارسال نشد؛ اینترنت یا دسترسی به ntfy.sh را چک کن');return}
  if(t.id==='libtog'){showLib=!showLib;pendDel=null;render();return}
